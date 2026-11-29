@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avatar Minecraft - Live</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: transparent;
+    overflow: hidden;
+}
+
+.cena {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Avatar dançando */
+.avatar {
+    width: 100%;
+    max-width: 830px;
+    height: auto;
+    animation: danca 1.2s infinite ease-in-out;
+    transform-origin: center bottom;
+}
+
+/* Movimento de dança */
+@keyframes danca {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg) scale(1);
+    }
+
+    25% {
+        transform: translateY(-18px) rotate(3deg) scale(1.02);
+    }
+
+    50% {
+        transform: translateY(0) rotate(-3deg) scale(1);
+    }
+
+    75% {
+        transform: translateY(-12px) rotate(2deg) scale(1.02);
+    }
+}
+
+/* Diamantes */
+.diamante {
+    position: absolute;
+    font-size: 35px;
+    animation: flutuar 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 10px cyan);
+}
+
+.d1 { left: 20%; bottom: 20%; animation-delay: 0s; }
+.d2 { left: 75%; bottom: 30%; animation-delay: .5s; }
+.d3 { left: 30%; bottom: 40%; animation-delay: 1s; }
+.d4 { right: 20%; bottom: 15%; animation-delay: 1.5s; }
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: .5;
+    }
+
+    50% {
+        transform: translateY(-50px) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+/* Partículas brilhantes */
+.particula {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: cyan;
+    border-radius: 50%;
+    box-shadow: 0 0 15px cyan;
+    animation: brilho 1.5s infinite alternate;
+}
+
+.p1 { left: 15%; top: 30%; }
+.p2 { right: 15%; top: 45%; }
+.p3 { left: 35%; top: 15%; }
+.p4 { right: 35%; bottom: 15%; }
+
+@keyframes brilho {
+    from {
+        opacity: .2;
+        transform: scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cena">
+
+    <img src="avatar.png" class="avatar">
+
+    <div class="diamante d1">💎</div>
+    <div class="diamante d2">💎</div>
+    <div class="diamante d3">💎</div>
+    <div class="diamante d4">💎</div>
+
+    <div class="particula p1"></div>
+    <div class="particula p2"></div>
+    <div class="particula p3"></div>
+    <div class="particula p4"></div>
+
+</div>
+
+</body>
+</html>
